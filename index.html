@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartHomeThnarak — A premium smart home control dashboard powered by Blynk Cloud IoT platform. Monitor sensors, control lights, AC, and security systems." />
+  <meta name="theme-color" content="#0f0f10" />
+  <title>SmartHomeThnarak — Smart Home Dashboard</title>
+
+  <!-- Google Fonts: Kanit + Material Symbols Outlined -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ════════════════════════════════════════════════════════════════
+       HEADER / TOP BAR
+       ════════════════════════════════════════════════════════════════ -->
+  <header id="app-header" class="app-header">
+    <div class="header-left">
+      <span class="material-symbols-outlined header-icon">smart_home</span>
+      <h1 id="app-title" class="app-title">SmartHome<span class="accent">Thnarak</span></h1>
+    </div>
+    <div class="header-right">
+      <div id="connection-badge" class="connection-badge offline" title="Cloud connection status">
+        <span class="material-symbols-outlined badge-icon">cloud_off</span>
+        <span class="badge-label">Offline</span>
+      </div>
+      <div class="header-time">
+        <span class="material-symbols-outlined">schedule</span>
+        <span id="header-clock">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       MAIN CONTENT
+       ════════════════════════════════════════════════════════════════ -->
+  <main id="dashboard" class="dashboard">
+    <!-- ── Section: Room Controls ───────────────────────────────── -->
+    <section class="section" aria-label="Room Controls">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">meeting_room</span>
+        Room Controls
+      </h2>
+      <div class="card-grid">
+
+        <!-- V0 — Living Room Light -->
+        <article id="card-v0" class="card" data-pin="0">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-light">lightbulb</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Living Room</h3>
+              <p class="card-subtitle">Light Switch</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="switch-row">
+              <span id="status-v0" class="status-text">OFF</span>
+              <label class="toggle" for="toggle-v0">
+                <input type="checkbox" id="toggle-v0" class="toggle-input" data-pin="0" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v0"><span class="spinner"></span></div>
+        </article>
+
+        <!-- V1 — Bedroom Light -->
+        <article id="card-v1" class="card" data-pin="1">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-light">bedroom_parent</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Bedroom</h3>
+              <p class="card-subtitle">Light Switch</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="switch-row">
+              <span id="status-v1" class="status-text">OFF</span>
+              <label class="toggle" for="toggle-v1">
+                <input type="checkbox" id="toggle-v1" class="toggle-input" data-pin="1" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v1"><span class="spinner"></span></div>
+        </article>
+
+        <!-- V2 — Garage Light -->
+        <article id="card-v2" class="card" data-pin="2">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-light">garage</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Garage</h3>
+              <p class="card-subtitle">Light Switch</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="switch-row">
+              <span id="status-v2" class="status-text">OFF</span>
+              <label class="toggle" for="toggle-v2">
+                <input type="checkbox" id="toggle-v2" class="toggle-input" data-pin="2" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v2"><span class="spinner"></span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── Section: Security & Monitoring ───────────────────────── -->
+    <section class="section" aria-label="Security and Monitoring">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">verified_user</span>
+        Security &amp; Monitoring
+      </h2>
+      <div class="card-grid">
+
+        <!-- V3 — Door Status LED -->
+        <article id="card-v3" class="card card-door" data-pin="3">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-door">sensor_door</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Door Status</h3>
+              <p class="card-subtitle">LED Indicator</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="led-container">
+              <div id="led-v3" class="led-indicator off" title="Door status LED"></div>
+              <span id="status-v3" class="status-text led-label">CLOSED</span>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v3"><span class="spinner"></span></div>
+        </article>
+
+        <!-- V7 — Security Alarm System -->
+        <article id="card-v7" class="card card-security" data-pin="7">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-security">shield</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Security Alarm</h3>
+              <p class="card-subtitle">Master System</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="switch-row">
+              <span id="status-v7" class="status-text">DISARMED</span>
+              <label class="toggle toggle-security" for="toggle-v7">
+                <input type="checkbox" id="toggle-v7" class="toggle-input" data-pin="7" />
+                <span class="toggle-slider slider-security"></span>
+              </label>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v7"><span class="spinner"></span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── Section: Sensors ─────────────────────────────────────── -->
+    <section class="section" aria-label="Environment Sensors">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">sensors</span>
+        Environment Sensors
+      </h2>
+      <div class="card-grid">
+
+        <!-- V4 — Temperature Sensor -->
+        <article id="card-v4" class="card card-sensor" data-pin="4">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-temp">thermostat</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Temperature</h3>
+              <p class="card-subtitle">Sensor (°C)</p>
+            </div>
+          </div>
+          <div class="card-body sensor-body">
+            <div class="sensor-gauge">
+              <svg class="gauge-ring" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="52" />
+                <circle id="gauge-temp" class="gauge-fill gauge-temp-fill" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="gauge-value">
+                <span id="value-v4" class="sensor-value">--</span>
+                <span class="sensor-unit">°C</span>
+              </div>
+            </div>
+            <button id="simulate-v4" class="btn-simulate" title="Simulate temperature reading">
+              <span class="material-symbols-outlined">play_arrow</span>
+              Simulate
+            </button>
+          </div>
+          <div class="card-loader" id="loader-v4"><span class="spinner"></span></div>
+        </article>
+
+        <!-- V5 — Humidity Sensor -->
+        <article id="card-v5" class="card card-sensor" data-pin="5">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-humidity">water_drop</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Humidity</h3>
+              <p class="card-subtitle">Sensor (%)</p>
+            </div>
+          </div>
+          <div class="card-body sensor-body">
+            <div class="sensor-gauge">
+              <svg class="gauge-ring" viewBox="0 0 120 120">
+                <circle class="gauge-bg" cx="60" cy="60" r="52" />
+                <circle id="gauge-humidity" class="gauge-fill gauge-humidity-fill" cx="60" cy="60" r="52" />
+              </svg>
+              <div class="gauge-value">
+                <span id="value-v5" class="sensor-value">--</span>
+                <span class="sensor-unit">%</span>
+              </div>
+            </div>
+            <button id="simulate-v5" class="btn-simulate" title="Simulate humidity reading">
+              <span class="material-symbols-outlined">play_arrow</span>
+              Simulate
+            </button>
+          </div>
+          <div class="card-loader" id="loader-v5"><span class="spinner"></span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ── Section: Climate Control ─────────────────────────────── -->
+    <section class="section" aria-label="Climate Control">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined">ac_unit</span>
+        Climate Control
+      </h2>
+      <div class="card-grid">
+
+        <!-- V6 — Air Conditioner -->
+        <article id="card-v6" class="card card-ac" data-pin="6">
+          <div class="card-header">
+            <span class="material-symbols-outlined card-icon icon-ac">air</span>
+            <div class="card-title-group">
+              <h3 class="card-title">Air Conditioner</h3>
+              <p class="card-subtitle">Temperature Set (16–30 °C)</p>
+            </div>
+          </div>
+          <div class="card-body ac-body">
+            <div class="ac-display">
+              <span id="value-v6" class="ac-value">24</span>
+              <span class="ac-unit">°C</span>
+            </div>
+            <input
+              type="range"
+              id="slider-v6"
+              class="ac-slider"
+              min="16"
+              max="30"
+              step="1"
+              value="24"
+              data-pin="6"
+            />
+            <div class="ac-range-labels">
+              <span>16°C</span>
+              <span>23°C</span>
+              <span>30°C</span>
+            </div>
+          </div>
+          <div class="card-loader" id="loader-v6"><span class="spinner"></span></div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════════════════════ -->
+  <footer id="app-footer" class="app-footer">
+    <p>&copy; 2026 SmartHomeThnarak &mdash; Powered by Blynk IoT Cloud</p>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
